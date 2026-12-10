@@ -1,0 +1,46 @@
+name: Build and publish the guide
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: hl7fhir/ig-publisher-base:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the IG Publisher
+        run: curl -sSL -o publisher.jar https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar
+      - name: Build
+        run: java -Xmx6g -jar publisher.jar -ig . -tx n/a
+      - name: Fail on QA errors
+        run: |
+          errs=$(grep -o '"errs" *: *[0-9]*' output/qa.json | grep -o '[0-9]*$')
+          echo "QA errors: $errs"
+          test "$errs" = "0"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: output
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
