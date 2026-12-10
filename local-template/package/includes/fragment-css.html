@@ -23,6 +23,21 @@
     #left-header img, #right-header img { height: 40px; }
     #left-header { margin-left: 12px; }
     #right-header { margin-right: 12px; }
+    /* Code wraps instead of scrolling; the Turtle view's pre has a fixed 650px width. */
+    pre { width: auto !important; max-width: 100%; font-size: 12px; }
+    pre, pre code, code[class*="language-"], pre[class*="language-"] { white-space: pre-wrap !important; overflow-wrap: anywhere !important; }
+    /* The "Highlight text changes?" switch is hidden before a first release, leaving an empty row. */
+    table.colsd td:has(#toggle-change-display) { display: none !important; }
+    /* The CapabilityStatement summary keeps its columns, set small enough to fit. */
+    #segment-content table.grid { display: table; width: 100%; }
+    #segment-content table.grid th { font-size: 10px !important; padding: 2px 1px !important; }
+    #segment-content table.grid td { font-size: 11px !important; padding: 2px 1px !important; }
+    #segment-content table.grid code { font-size: 10px; padding: 0; }
+    /* The artifacts list stacks each artifact as a card. */
+    #artifactsTable, #artifactsTable thead, #artifactsTable tbody, #artifactsTable tr, #artifactsTable th, #artifactsTable td { display: block; width: auto !important; }
+    #artifactsTable thead tr:first-child { display: none; }
+    #artifactsTable tr { border-bottom: 1px solid #ccc; padding: 4px 0; }
+    #artifactsTable td { padding: 2px 8px !important; border: 0 !important; }
     #ig-status { clear: both; text-align: center; }
   }
 </style>
