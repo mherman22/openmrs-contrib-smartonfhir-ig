@@ -33,6 +33,8 @@
     #segment-content table.grid th { font-size: 10px !important; padding: 2px 1px !important; }
     #segment-content table.grid td { font-size: 11px !important; padding: 2px 1px !important; }
     #segment-content table.grid code { font-size: 10px; padding: 0; }
+    /* The table of contents tree forces each entry onto one line. */
+    #segment-content table[style*="font-family:verdana"] td { white-space: normal !important; }
     /* The artifacts list stacks each artifact as a card. */
     #artifactsTable, #artifactsTable thead, #artifactsTable tbody, #artifactsTable tr, #artifactsTable th, #artifactsTable td { display: block; width: auto !important; }
     #artifactsTable thead tr:first-child { display: none; }
