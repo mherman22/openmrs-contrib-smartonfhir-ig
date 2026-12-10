@@ -13,7 +13,6 @@ Description: "What an OpenMRS FHIR2 endpoint protected by the smartonfhir module
 * fhirVersion = #4.0.1
 * format[0] = #json
 * format[+] = #xml
-* implementationGuide = "https://mherman22.github.io/openmrs-contrib-smartonfhir-ig/ImplementationGuide/openmrs.fhir.smart"
 * rest[0].mode = #server
 * rest[0].documentation = "The FHIR2 module's R4 endpoint, /openmrs/ws/fhir2/R4. Discovery is at /openmrs/ws/fhir2/R4/.well-known/smart-configuration. A bearer token issued by the deployment's Keycloak realm is accepted in place of an OpenMRS session; the request then runs as the OpenMRS user the token names, with that user's privileges. SMART scopes are granted but not enforced: see Known limitations."
 * rest[0].security.cors = true
