@@ -1,0 +1,18 @@
+<style>
+  /* Phone layout. The template fixes the title band at 50px, floats the page TOC at 30% width and lets wide tables
+     widen the whole page. */
+  @media (max-width: 767px) {
+    #segment-header, #segment-header > .container, #ig-status { height: auto; }
+    #ig-status { padding-bottom: 8px; }
+    div.markdown-toc { float: none; width: auto; margin: 0 0 16px; }
+    #segment-content table { display: block; max-width: 100%; overflow-x: auto; }
+    #segment-content table.colsd,
+    #segment-content table.colsd tbody,
+    #segment-content table.colsd tr,
+    #segment-content table.colsd td { display: block; width: auto; }
+    #segment-content table.colsd td:empty { display: none; }
+    #segment-content pre { overflow-x: auto; }
+    #segment-content code { overflow-wrap: anywhere; }
+    #segment-content img { max-width: 100%; height: auto; }
+  }
+</style>
