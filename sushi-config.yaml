@@ -1,0 +1,48 @@
+id: openmrs.fhir.smart
+canonical: https://mherman22.github.io/openmrs-contrib-smartonfhir-ig
+version: 0.1.0
+name: OpenMRSSmartOnFhirImplementationGuide
+title: SMART on FHIR for OpenMRS
+status: draft
+publisher:
+  name: OpenMRS SMART on FHIR contributors
+  url: https://github.com/mherman22/openmrs-contrib-smartonfhir-ig
+description: How an OpenMRS server running the smartonfhir module, with Keycloak and its OpenMRS plugins, implements SMART App Launch 2.2.0, and what it does not implement yet.
+license: CC-BY-SA-4.0
+fhirVersion: 4.0.1
+copyrightYear: 2026+
+releaseLabel: ci-build
+jurisdiction: http://unstats.un.org/unsd/methods/m49/m49.htm#001 "World"
+dependencies:
+  hl7.fhir.uv.smart-app-launch: 2.2.0
+parameters:
+  show-inherited-invariants: false
+pages:
+  index.md:
+    title: Home
+  conformance.md:
+    title: Conformance
+  launch.md:
+    title: Launching an app
+  context.md:
+    title: Launch context
+  scopes.md:
+    title: Scopes
+  registration.md:
+    title: Registering an app
+  security.md:
+    title: Security
+  limitations.md:
+    title: Known limitations
+  changes.md:
+    title: Changes
+menu:
+  Home: index.html
+  Conformance: conformance.html
+  Launching an app: launch.html
+  Launch context: context.html
+  Scopes: scopes.html
+  Registering an app: registration.html
+  Security: security.html
+  Known limitations: limitations.html
+  Artifacts: artifacts.html
