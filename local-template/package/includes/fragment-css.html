@@ -1,4 +1,10 @@
+<!-- The colours and header of the OpenMRS FHIR2 IG (openmrs-contrib-fhir2-ig) -->
+<link href="{{site.data.info.assets}}assets/css/colors.css" rel="stylesheet"/>
 <style>
+  div.markdown-toc { border-radius: 5px; }
+  #left-header { float: left; margin: 8px 0; }
+  #right-header { float: right; margin: 8px 0; }
+  #left-header img, #right-header img { height: 70px; }
   /* Phone layout. The template fixes the title band at 50px, floats the page TOC at 30% width and lets wide tables
      widen the whole page. */
   @media (max-width: 767px) {
@@ -14,5 +20,7 @@
     #segment-content pre { overflow-x: auto; }
     #segment-content code { overflow-wrap: anywhere; }
     #segment-content img { max-width: 100%; height: auto; }
+    #left-header img, #right-header img { height: 40px; }
+    #ig-status { clear: both; text-align: center; }
   }
 </style>
