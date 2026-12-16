@@ -1,6 +1,6 @@
 id: openmrs.fhir.smart
 canonical: https://mherman22.github.io/openmrs-contrib-smartonfhir-ig
-version: 0.1.0
+version: 0.1.1
 name: OpenMRSSmartOnFhirImplementationGuide
 title: SMART on FHIR for OpenMRS
 status: draft

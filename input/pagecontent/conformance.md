@@ -8,12 +8,12 @@ The module serves `{iss}/.well-known/smart-configuration`. It answers `503` unti
 
 ```json
 {
-  "issuer": "http://localhost:8181/realms/openmrs",
-  "jwks_uri": "http://localhost:8181/realms/openmrs/protocol/openid-connect/certs",
-  "authorization_endpoint": "http://localhost:8181/realms/openmrs/protocol/openid-connect/auth",
-  "token_endpoint": "http://localhost:8181/realms/openmrs/protocol/openid-connect/token",
-  "revocation_endpoint": "http://localhost:8181/realms/openmrs/protocol/openid-connect/revoke",
-  "end_session_endpoint": "http://localhost:8181/realms/openmrs/protocol/openid-connect/logout",
+  "issuer": "http://localhost:8180/realms/openmrs",
+  "jwks_uri": "http://localhost:8180/realms/openmrs/protocol/openid-connect/certs",
+  "authorization_endpoint": "http://localhost:8180/realms/openmrs/protocol/openid-connect/auth",
+  "token_endpoint": "http://localhost:8180/realms/openmrs/protocol/openid-connect/token",
+  "revocation_endpoint": "http://localhost:8180/realms/openmrs/protocol/openid-connect/revoke",
+  "end_session_endpoint": "http://localhost:8180/realms/openmrs/protocol/openid-connect/logout",
   "token_endpoint_auth_methods_supported": ["client_secret_basic", "private_key_jwt"],
   "grant_types_supported": ["authorization_code", "refresh_token"],
   "response_types_supported": ["code"],
@@ -21,7 +21,7 @@ The module serves `{iss}/.well-known/smart-configuration`. It answers `503` unti
   "scopes_supported": ["openid", "profile", "fhirUser", "launch", "launch/patient", "launch/encounter",
     "patient/Patient.rs", "patient/Observation.rs", "patient/Condition.rs", "patient/Encounter.rs", "offline_access"],
   "capabilities": ["launch-ehr", "launch-standalone", "client-public", "client-confidential-symmetric",
-    "context-ehr-patient", "context-standalone-patient", "sso-openid-connect"]
+    "context-ehr-patient", "context-ehr-encounter", "context-standalone-patient", "sso-openid-connect"]
 }
 ```
 
@@ -29,7 +29,7 @@ The module serves `{iss}/.well-known/smart-configuration`. It answers `503` unti
 
 ### Capabilities
 
-`capabilities` lists only what has been walked end to end in a browser. An app that trusts an advertised capability the server lacks fails in a way that looks like the app's fault.
+`capabilities` lists what the module implements. It leaves out the `permission-*` entries because scopes are not enforced, and `context-standalone-encounter` because a standalone launch has no visit picker. An app that trusts an advertised capability the server lacks fails in a way that looks like the app's fault.
 
 | Capability | Advertised | Notes |
 |---|---|---|
@@ -38,9 +38,9 @@ The module serves `{iss}/.well-known/smart-configuration`. It answers `503` unti
 | `client-public` | Yes | PKCE, no secret. |
 | `client-confidential-symmetric` | Yes | A Keycloak client with a secret. |
 | `context-ehr-patient` | Yes | |
-| `context-standalone-patient` | Yes | |
+| `context-ehr-encounter` | Yes | An EHR launch for an app registered with `launchContext` `encounter` names the visit, and the token response returns it as `encounter`. |
+| `context-standalone-patient` | Yes | In a browser with no Keycloak session. See [Launch context](context.html#fresh-context-per-launch). |
 | `sso-openid-connect` | Yes | `openid` and `fhirUser`. |
-| `context-ehr-encounter` | No | An EHR launch naming a visit returns it as `encounter`, but no environment exercises it yet. |
 | `context-standalone-encounter` | No | Refused with `501`: choosing a visit needs a screen OpenMRS 3 does not have. |
 | `permission-v2`, `permission-patient`, `permission-user` | No | Scopes are not enforced. See [Scopes](scopes.html). |
 | `permission-offline` | No | `offline_access` is granted and returns an offline refresh token, but the capability is not advertised yet. |

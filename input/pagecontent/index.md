@@ -2,7 +2,7 @@
 
 This guide describes how an OpenMRS server implements [SMART App Launch 2.2.0](https://hl7.org/fhir/smart-app-launch/STU2.2/). It is a conformance statement for one combination of components, not a new specification: the launch protocol, scopes and discovery document are HL7's, and the FHIR resources are those of the [OpenMRS FHIR2 module](https://fhir.openmrs.org). What this guide adds is which parts of SMART OpenMRS supports, how they map onto OpenMRS concepts, and which parts it does not support yet.
 
-**Status: draft.** It describes the components as they stand on 10 December 2026, verified on a running reference application stack. Nothing here is released.
+**Status: draft.** It describes the components as they stand on 16 December 2026, verified on a running reference application stack. Nothing here is released.
 
 ### The components
 

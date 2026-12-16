@@ -29,6 +29,8 @@ A registration that could not be launched is refused with `400` and field errors
 | Get SMART Apps | Seeing the list and launching. The chart action is hidden without it. |
 | Manage SMART Apps | Registering and retiring apps. |
 
+The module grants neither privilege to any role. On a distribution that runs the emrapi module, such as the reference application, emrapi adds both to *Privilege Level: Full* and *Privilege Level: High* at every start, so every role that inherits *High* can register apps and change where a launch is sent. Removing them from *High* is undone at the next start.
+
 ### In Keycloak
 
 Each app also needs a client in the realm: public with PKCE, or confidential with a secret, its redirect URIs and web origins set, the SMART client scopes assigned, and the realm's SMART browser flow bound.

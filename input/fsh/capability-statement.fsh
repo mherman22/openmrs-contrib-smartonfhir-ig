@@ -7,7 +7,7 @@ Description: "What an OpenMRS FHIR2 endpoint protected by the smartonfhir module
 * name = "OpenMRSSmartServer"
 * status = #draft
 * experimental = true
-* date = "2026-12-10"
+* date = "2026-12-16"
 * publisher = "OpenMRS SMART on FHIR contributors"
 * kind = #requirements
 * fhirVersion = #4.0.1
@@ -17,7 +17,7 @@ Description: "What an OpenMRS FHIR2 endpoint protected by the smartonfhir module
 * rest[0].documentation = "The FHIR2 module's R4 endpoint, /openmrs/ws/fhir2/R4. Discovery is at /openmrs/ws/fhir2/R4/.well-known/smart-configuration. A bearer token issued by the deployment's Keycloak realm is accepted in place of an OpenMRS session; the request then runs as the OpenMRS user the token names, with that user's privileges. SMART scopes are granted but not enforced: see Known limitations."
 * rest[0].security.cors = true
 * rest[0].security.service = http://terminology.hl7.org/CodeSystem/restful-security-service#SMART-on-FHIR
-* rest[0].security.description = "SMART App Launch 2.2.0: authorization code grant with PKCE S256, EHR and standalone launch, patient launch context, OpenID Connect with fhirUser. The audience parameter must name this FHIR endpoint."
+* rest[0].security.description = "SMART App Launch 2.2.0: authorization code grant with PKCE S256, EHR and standalone launch, patient launch context, encounter launch context in an EHR launch, OpenID Connect with fhirUser. The audience parameter must name this FHIR endpoint."
 * rest[0].resource[0].type = #Patient
 * rest[0].resource[0].documentation = "Requested with patient/Patient.rs. Read and search as the launching user."
 * rest[0].resource[0].interaction[0].code = #read
