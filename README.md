@@ -5,7 +5,7 @@ An HL7 FHIR R4 implementation guide stating how an OpenMRS server running the sm
 It defines no profiles: the launch, scopes and discovery are HL7's, and the resources are those of the
 [OpenMRS FHIR2 module](https://fhir.openmrs.org).
 
-* **Published guide (CI build):** https://mherman22.github.io/openmrs-contrib-smartonfhir-ig/
+* **Published guide (CI build):** https://openmrs.github.io/openmrs-contrib-smartonfhir-ig/
 * **Status:** draft, describing the components as verified on 10 December 2026.
 
 What it states was read from the code and checked on a running stack:
