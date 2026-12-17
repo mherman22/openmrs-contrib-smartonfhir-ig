@@ -3,7 +3,7 @@ InstanceOf: CapabilityStatement
 Usage: #definition
 Title: "OpenMRS server with the smartonfhir module"
 Description: "What an OpenMRS FHIR2 endpoint protected by the smartonfhir module supports for SMART App Launch 2.2.0 clients."
-* url = "https://mherman22.github.io/openmrs-contrib-smartonfhir-ig/CapabilityStatement/openmrs-smart-server"
+* url = "https://openmrs.github.io/openmrs-contrib-smartonfhir-ig/CapabilityStatement/openmrs-smart-server"
 * name = "OpenMRSSmartServer"
 * status = #draft
 * experimental = true

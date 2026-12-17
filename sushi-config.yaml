@@ -1,12 +1,12 @@
 id: openmrs.fhir.smart
-canonical: https://mherman22.github.io/openmrs-contrib-smartonfhir-ig
+canonical: https://openmrs.github.io/openmrs-contrib-smartonfhir-ig
 version: 0.1.1
 name: OpenMRSSmartOnFhirImplementationGuide
 title: SMART on FHIR for OpenMRS
 status: draft
 publisher:
   name: OpenMRS SMART on FHIR contributors
-  url: https://github.com/mherman22/openmrs-contrib-smartonfhir-ig
+  url: https://github.com/openmrs/openmrs-contrib-smartonfhir-ig
 description: How an OpenMRS server running the smartonfhir module, with Keycloak and its OpenMRS plugins, implements SMART App Launch 2.2.0, and what it does not implement yet.
 license: CC-BY-SA-4.0
 fhirVersion: 4.0.1
